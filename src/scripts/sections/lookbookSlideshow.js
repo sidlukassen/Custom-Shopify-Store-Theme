@@ -13,7 +13,7 @@ theme.lookbookSlideshow = (function() {
     lookbookSlideshow: '[data-lookbook-slideshow]'
   };
 
-  var lookbookSlideshow = function() { 
+  var lookbookSlideshow = function(container) { 
 
     $(selectors.lookbookSlideshow).slick({
       'arrows': false,
@@ -22,8 +22,37 @@ theme.lookbookSlideshow = (function() {
       'autoplaySpeed': 2500,
       'infinite': false,
       'centerMode': true,
-      'centerPadding': '40px'
-      })
+      'centerPadding': '40px',
+      'touchThreshold': 10,
+      'rtl': true,
+      'responsive' : [
+          {
+            breakpoint: 640, 
+            settings: {
+              slidesToShow: 2,
+              arrows: true,
+              initialSlide: 1,
+              centerPadding: '60px',
+            }
+          },
+          {
+            breakpoint: 960, 
+            settings: {
+              slidesToShow: 3,
+              arrows: true,
+              initialSlide: 1,
+              centerPadding: '60px',
+            }
+          }
+        ]
+      });
+
+      var nextBtn = $(container).find('.slick-next');
+      var prevBtn = $(container).find('.slick-prev');
+
+      nextBtn.text('');
+      prevBtn.text('');
+
   };
 
   return lookbookSlideshow;
