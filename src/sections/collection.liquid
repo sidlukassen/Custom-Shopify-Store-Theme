@@ -128,23 +128,19 @@
 
 </script>
 
-<script  id="collection-template-empty" type="text/template">
-  <p>
-    It appears there are no products that match your query. Try something else! 
-  </p>
-</script>
+
+{%include 'collection-no-results' %}
 
 
 
 {% schema %}
   {
-    "name": "Featured Lace Collections",
+    "name": "Default Collection Page",
     "settings": [
       {
         "type": "text",
         "id": "title",
-        "label": "Heading",
-        "default": "Featured Lace Collections"
+        "label": "Heading"
       }
     ],
     "blocks": [
